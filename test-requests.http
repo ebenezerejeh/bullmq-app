@@ -1,0 +1,49 @@
+### REST Client file for testing the API
+### Install REST Client extension in VS Code to use this file
+
+@baseUrl = http://localhost:3000
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Get API Info
+GET {{baseUrl}}/
+
+### Create Task 1 - Process Images
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "userId": "user123",
+  "taskName": "Process Images",
+  "description": "Resize and optimize user uploaded images"
+}
+
+### Create Task 2 - Generate PDF
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "userId": "user456",
+  "taskName": "Generate PDF Report",
+  "description": "Create monthly sales report PDF"
+}
+
+### Create Task 3 - Send Email
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "userId": "user789",
+  "taskName": "Send Welcome Email",
+  "description": "Send welcome email to new user"
+}
+
+### Get All Tasks Overview
+GET {{baseUrl}}/api/tasks
+
+### Get Specific Task Status (replace <jobId> with actual job ID from create response)
+GET {{baseUrl}}/api/tasks/1
+
+### Bull Board Dashboard (open in browser)
+### http://localhost:3000/admin/queues
